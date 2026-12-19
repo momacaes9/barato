@@ -1,37 +1,23 @@
-import Link from "next/link";
-import { GarmentArt } from "@/components/GarmentArt";
+import { ProductCard } from "@/components/ProductCard";
 import { products } from "@/lib/catalog";
-import { money } from "@/lib/format";
+import { t } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
 
-export default function Home() {
+export default async function Home() {
+  const lang = await getLang();
+  const d = t(lang);
   return (
     <>
       <section className="hero">
-        <h1>Roupa boa, <em>preço baixo.</em></h1>
-        <p>Básicos que você usa toda semana, sem marca e sem exagero no preço. Pague no Pix ou no cartão.</p>
+        <h1>{d.heroA} <em>{d.heroB}</em></h1>
+        <p>{d.heroSub}</p>
         <div className="chips">
-          <span className="chip">Camisetas</span>
-          <span className="chip">Moletons</span>
-          <span className="chip">Calças</span>
-          <span className="chip">Vestidos</span>
-          <span className="chip">Acessórios</span>
+          {d.chips.map((c) => <span key={c} className="chip">{c}</span>)}
         </div>
       </section>
 
-      <section id="loja" className="grid" aria-label="Produtos">
-        {products.map((p) => (
-          <Link key={p.slug} href={`/produto/${p.slug}`} className="card">
-            <div className="photo">
-              <GarmentArt garment={p.garment} color={p.color} />
-              {p.tag && <span className="badge">{p.tag}</span>}
-            </div>
-            <h3>{p.name}</h3>
-            <div className="price">
-              <b>{money(p.price)}</b>
-              {p.oldPrice && <s>{money(p.oldPrice)}</s>}
-            </div>
-          </Link>
-        ))}
+      <section id="loja" className="grid" aria-label={d.products}>
+        {products.map((p) => <ProductCard key={p.slug} p={p} lang={lang} />)}
       </section>
     </>
   );
