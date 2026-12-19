@@ -13,6 +13,10 @@ The daily agent picks the next open item, ships it with tests, and checks it off
 - [ ] Coupon field using Stripe promotion codes (`allow_promotion_codes`)
 - [ ] 404 page in the store's style
 
+## Conta
+- [ ] Login by e-mail link (Auth.js + Resend) so saved items follow the customer across devices
+- [ ] "Meus pedidos" page listing the customer's Stripe orders
+
 ## Entrega automatizada
 - [ ] `n8n/fulfillment.json`: n8n workflow that receives `order.paid`, posts to Discord and saves to a Google Sheet
 - [ ] Idempotency: ignore repeated Stripe event ids on the fulfillment side
