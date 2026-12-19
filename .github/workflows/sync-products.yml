@@ -1,4 +1,4 @@
-# Every day: refreshes chosen JD products (data/jd-skus.json), adds up to 10 new clothing deals from JD's homepage, commits the catalog.
+# Every day: refreshes Fansbuy items (data/fansbuy-items.json) and chosen JD products (data/jd-skus.json), adds up to 10 new clothing deals from JD's homepage, commits the catalog.
 # Needs repo secrets: APIFY_TOKEN (required), ANTHROPIC_API_KEY (optional, writes PT + EN copy).
 name: Sync JD products
 on:
@@ -15,6 +15,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - name: Sync Fansbuy products (public pages, no login or token needed)
+        env:
+          BRL_PER_CNY: ${{ vars.BRL_PER_CNY }}
+          MARGIN_PCT: ${{ vars.MARGIN_PCT }}
+          FANSBUY_SHIPPING_CNY_PER_KG: ${{ vars.FANSBUY_SHIPPING_CNY_PER_KG }}
+        run: |
+          npx playwright install --with-deps chromium
+          npx tsx scripts/sync-fansbuy.ts
       - name: Sync
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
@@ -22,13 +30,13 @@ jobs:
           JD_DISCOVER: "1"
         run: |
           if [ -z "$APIFY_TOKEN" ]; then echo "APIFY_TOKEN secret not set, skipping"; exit 0; fi
-          npm run sync:jd
+          npm run sync:jd || echo "JD sync failed, Fansbuy data still committed"
       - run: npm test
       - name: Commit catalog
         run: |
           git diff --quiet data/ && exit 0
           git config user.name "momacaes9"
           git config user.email "momacaes@unc.edu"
-          git add data/products.json data/suppliers.json
-          git commit -m "Sync JD products ($(jq length data/products.json) items)"
+          git add data/
+          git commit -m "Sync catalog: $(jq length data/fansbuy-products.json) Fansbuy + $(jq length data/products.json) JD items"
           git push
