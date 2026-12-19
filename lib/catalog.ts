@@ -16,6 +16,8 @@ export type Product = {
   nameEn?: string;
   descriptionEn?: string;
   images?: string[]; // real photos (e.g. synced from JD); illustration is the fallback
+  colors?: string[]; // when present, the customer must pick one (Portuguese labels)
+  colorsEn?: string[]; // same order as colors
 };
 
 export const SHIPPING_FLAT = 1990;
@@ -23,6 +25,7 @@ export const FREE_SHIPPING_FROM = 14900;
 export const MAX_QTY = 5;
 
 import synced from "@/data/products.json";
+import fansbuy from "@/data/fansbuy-products.json";
 
 const curated: Product[] = [
   { slug: "cropped-canelado-branco", nameEn: "White ribbed crop top", descriptionEn: "Ribbed stretch knit, adjustable straps. The most wanted piece of the summer.", name: "Cropped canelado branco", description: "Malha canelada com elastano, alcinha regulável. A peça mais pedida do verão.", price: 3490, garment: "camiseta", color: "#FAF7F2", sizes: ["P", "M", "G"], tag: "Em alta" },
@@ -40,7 +43,9 @@ const curated: Product[] = [
 ];
 
 // Real products synced from JD by scripts/sync-jd.mjs (see .github/workflows/sync-products.yml).
-export const products: Product[] = [...(synced as Product[]), ...curated];
+// Fansbuy items (real photos) and JD items. The drawn placeholders only show when there is nothing real yet.
+const real: Product[] = [...(fansbuy as Product[]), ...(synced as Product[])];
+export const products: Product[] = real.length ? real : curated;
 
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);

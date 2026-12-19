@@ -1,5 +1,6 @@
 import "server-only";
 import synced from "@/data/suppliers.json";
+import fansbuy from "@/data/suppliers-fansbuy.json";
 
 
 // Where each product is bought when an order comes in. Server-only: never sent to the browser.
@@ -20,4 +21,4 @@ const curated: Record<string, { url: string; cost?: number; note?: string }> = {
 };
 
 // JD products synced by scripts/sync-jd.ts
-export const suppliers: Record<string, { url: string; cost?: number; costCny?: number; sku?: string; note?: string }> = { ...curated, ...synced };
+export const suppliers: Record<string, { url: string; cost?: number; costCny?: number; sku?: string; note?: string }> = { ...curated, ...synced, ...fansbuy };
