@@ -9,6 +9,4 @@ export function stripe(): Stripe {
   return (client ??= new Stripe(key));
 }
 
-export function baseUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-}
+export { baseUrl } from "./site";

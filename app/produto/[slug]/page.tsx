@@ -5,11 +5,19 @@ import { getProduct } from "@/lib/catalog";
 import { money } from "@/lib/format";
 import { productDescription, productName, t } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { baseUrl } from "@/lib/site";
 import { BuyBox } from "./BuyBox";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = getProduct((await params).slug);
-  return { title: p ? `${productName(p, await getLang())} | Baratô` : "Baratô" };
+  if (!p) return { title: "Baratô" };
+  const lang = await getLang();
+  return {
+    title: productName(p, lang),
+    description: `${productDescription(p, lang)} ${money(p.price)} no Pix ou cartão.`.trim(),
+    alternates: { canonical: `/produto/${p.slug}` },
+    openGraph: { images: p.images?.length ? [p.images[0]] : ["/brand/logo.png"] },
+  };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -20,8 +28,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const name = productName(p, lang);
   const extra = (p.images ?? []).slice(1, 5);
 
+  // Product structured data: lets Google show price and stock in search results.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name,
+    description: productDescription(p, lang),
+    image: p.images?.length ? p.images : [`${baseUrl()}/brand/logo.png`],
+    sku: p.slug,
+    offers: {
+      "@type": "Offer",
+      price: (p.price / 100).toFixed(2),
+      priceCurrency: "BRL",
+      availability: "https://schema.org/InStock",
+      url: `${baseUrl()}/produto/${p.slug}`,
+    },
+  };
+
   return (
     <div className="detail">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div>
         <div className="photo">
           <ProductImage product={p} alt={name} eager />

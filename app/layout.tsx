@@ -7,11 +7,18 @@ import { FREE_SHIPPING_FROM } from "@/lib/catalog";
 import { money } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
+import { baseUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Baratô | Roupa boa, preço baixo",
-  description: "Básicos bonitos a preço de verdade. Pague no Pix ou no cartão.",
+  metadataBase: new URL(baseUrl()),
+  title: { default: "Baratô | Roupa barata e bonita, com Pix", template: "%s | Baratô" },
+  description: "Roupas baratas e bonitas: cropped, shorts cargo, moletom, vestido e básicos. Novidades todo dia, Pix ou cartão parcelado e frete grátis acima de R$ 149.",
+  keywords: ["roupa barata", "roupas baratas online", "loja de roupa barata", "cropped", "shorts cargo", "moletom barato", "vestido barato", "roupa com pix", "moda verão 2026"],
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", locale: "pt_BR", siteName: "Baratô", images: ["/brand/logo.png"] },
+  robots: { index: true, follow: true },
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
