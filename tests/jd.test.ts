@@ -50,3 +50,12 @@ describe("JD scraper actor shape", () => {
     expect(skuIdsFromRows([{ skuIds: ["100012043978", "x"] }, { skuId: "100099999999" }])).toEqual(["100012043978", "100099999999"]);
   });
 });
+
+describe("untrusted copy", () => {
+  it("strips markup, links, contacts and caps length", async () => {
+    const { cleanText } = await import("@/lib/jd");
+    expect(cleanText('<img src=x onerror=alert(1)>Camiseta <b>lisa</b> visite https://evil.co ou zap +55 11 98888-7777 a@b.com', 60)).toBe("Camiseta lisa visite ou zap");
+    expect(cleanText("x".repeat(500), 60)).toHaveLength(60);
+    expect(cleanText("a\u202eb\u0007c", 10)).toBe("abc");
+  });
+});

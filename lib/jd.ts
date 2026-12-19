@@ -91,7 +91,31 @@ const DEFAULT_SIZES: Record<Garment, string[]> = {
 
 export type Copy = { name: string; description: string; nameEn: string; descriptionEn: string; color?: string };
 
-export function toProduct(item: NormalizedItem, cfg: JdSku, copy: Copy, brlPerCny: number): Product {
+/** Marketplace and model text is untrusted: strip markup, links, contacts and control chars, cap length. */
+export function cleanText(v: unknown, max: number): string {
+  return String(v ?? "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\b(?:https?:\/\/|www\.)\S+/gi, " ")
+    .replace(/\S+@\S+\.\S+/g, " ")
+    .replace(/\+?\d[\d\s().-]{7,}\d/g, " ")
+    .replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
+}
+
+export function cleanCopy(c: Copy): Copy {
+  return {
+    name: cleanText(c.name, 60),
+    description: cleanText(c.description, 160),
+    nameEn: cleanText(c.nameEn, 60),
+    descriptionEn: cleanText(c.descriptionEn, 160),
+    color: c.color,
+  };
+}
+
+export function toProduct(item: NormalizedItem, cfg: JdSku, raw: Copy, brlPerCny: number): Product {
+  const copy = cleanCopy(raw);
   return {
     slug: slugify(copy.name, item.sku),
     name: copy.name,
