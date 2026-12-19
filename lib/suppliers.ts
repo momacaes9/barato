@@ -1,6 +1,7 @@
 import "server-only";
 import synced from "@/data/suppliers.json";
 
+
 // Where each product is bought when an order comes in. Server-only: never sent to the browser.
 // Fill in the real product links from your supplier (JD, Fansbuy, etc.) and your cost in centavos.
 const curated: Record<string, { url: string; cost?: number; note?: string }> = {
@@ -19,4 +20,4 @@ const curated: Record<string, { url: string; cost?: number; note?: string }> = {
 };
 
 // JD products synced by scripts/sync-jd.ts
-export const suppliers: Record<string, { url: string; cost?: number; costCny?: number; note?: string }> = { ...curated, ...synced };
+export const suppliers: Record<string, { url: string; cost?: number; costCny?: number; sku?: string; note?: string }> = { ...curated, ...synced };

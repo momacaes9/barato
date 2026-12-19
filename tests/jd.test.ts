@@ -36,3 +36,17 @@ describe("JD sync helpers", () => {
     expect(p).toMatchObject({ slug: "camiseta-lisa-345678", price: 4990, sizes: ["P", "M", "G", "GG"], images: ["https://img1.360buyimg.com/a.jpg"] });
   });
 });
+
+describe("JD scraper actor shape", () => {
+  it("reads masked prices conservatively, brand and image paths", async () => {
+    const { normalizeItem, garmentOf, skuIdsFromRows } = await import("@/lib/jd");
+    const it = normalizeItem({ skuId: "100012043978", title: "纯棉短袖T恤", brandName: "某某", maskedPrice: "¥3?.90", imageUrls: ["jfs/t1/1/a.jpg", "https://img11.360buyimg.com/n1/b.jpg"] })!;
+    expect(it.priceCny).toBe(39.9);
+    expect(it.brand).toBe("某某");
+    expect(it.images).toEqual(["https://img14.360buyimg.com/n0/jfs/t1/1/a.jpg", "https://img11.360buyimg.com/n1/b.jpg"]);
+    expect(garmentOf("女士纯棉短袖T恤")).toBe("camiseta");
+    expect(garmentOf("高腰阔腿裤")).toBe("calca");
+    expect(garmentOf("蓝牙耳机")).toBeNull();
+    expect(skuIdsFromRows([{ skuIds: ["100012043978", "x"] }, { skuId: "100099999999" }])).toEqual(["100012043978", "100099999999"]);
+  });
+});

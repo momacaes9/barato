@@ -1,4 +1,4 @@
-# Pulls real products from JD every day (SKUs listed in data/jd-skus.json) and commits the catalog.
+# Every day: refreshes chosen JD products (data/jd-skus.json), adds up to 10 new clothing deals from JD's homepage, commits the catalog.
 # Needs repo secrets: APIFY_TOKEN (required), ANTHROPIC_API_KEY (optional, writes PT + EN copy).
 name: Sync JD products
 on:
@@ -19,6 +19,7 @@ jobs:
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          JD_DISCOVER: "1"
         run: |
           if [ -z "$APIFY_TOKEN" ]; then echo "APIFY_TOKEN secret not set, skipping"; exit 0; fi
           npm run sync:jd
