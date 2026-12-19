@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   if (PAID_EVENTS.has(event.type)) {
     const session = event.data.object as Stripe.Checkout.Session;
     if (session.payment_status === "paid") {
-      await dispatch(orderFromSession(session)); // throws -> 500 -> Stripe retries
+      await dispatch(orderFromSession(session), event.id); // throws -> 500 -> Stripe retries
     }
   }
   return NextResponse.json({ received: true });

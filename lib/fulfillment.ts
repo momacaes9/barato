@@ -33,7 +33,7 @@ export function orderFromSession(s: Stripe.Checkout.Session): Order {
  * Sends the paid order to your automation (n8n, Zapier, Make or a Discord webhook) so it can be bought
  * from the supplier. Customer data only goes to the URL you set in FULFILLMENT_WEBHOOK_URL.
  */
-export async function dispatch(order: Order): Promise<void> {
+export async function dispatch(order: Order, eventId?: string): Promise<void> {
   const url = process.env.FULFILLMENT_WEBHOOK_URL;
   if (!url) {
     console.warn(`order ${order.id} paid, but FULFILLMENT_WEBHOOK_URL is not set`);
@@ -45,7 +45,7 @@ export async function dispatch(order: Order): Promise<void> {
       "content-type": "application/json",
       ...(process.env.FULFILLMENT_WEBHOOK_TOKEN ? { authorization: `Bearer ${process.env.FULFILLMENT_WEBHOOK_TOKEN}` } : {}),
     },
-    body: JSON.stringify({ type: "order.paid", order }),
+    body: JSON.stringify({ type: "order.paid", eventId, order }), // eventId lets the automation ignore Stripe retries
   });
   if (!res.ok) throw new Error(`fulfillment webhook failed: ${res.status}`);
 }
