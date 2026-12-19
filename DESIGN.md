@@ -20,7 +20,10 @@ Clean, warm, honest. Lots of white, the logo's red as the single action color (y
 | `--surface` | #f7f4f0 | Footer, product backgrounds |
 
 ## Type
-System stack (Inter when available). Hero 48px/800 with -1.2px tracking, product title 28px/700, card title 15px/600, body 16px/400.
+Instrument Sans Variable (SIL Open Font License 1.1, self-hosted via `@fontsource-variable/instrument-sans`, no Google Fonts request). Two weights: 400 and 500, 600 only for prices. Hero clamp(40–64px)/500 with -0.035em tracking, product title 28px/500, card title 15px/500, body 16px/400. Prices use tabular numbers.
+
+## Category chips
+The chips above the grid filter the catalog on the client (all, then one per garment group, with a count). Selected chip = ink fill. Empty groups are hidden.
 
 ## Shape and depth
 8px radius for buttons and inputs, 14px for cards and photos, pills for chips and badges.
@@ -28,8 +31,8 @@ One shadow only: `--shadow` (cards on hover, buy box, badges).
 
 ## Components
 - **Card:** square photo, optional pill badge at the top left, name, price, struck-through old price.
-- **Buy box:** sticky on desktop, size buttons (selected = 2px ink border), quantity stepper, full-width orange button.
-- **Primary button:** 52px tall, orange, white text, 8px radius.
+- **Buy box:** sticky on desktop, size buttons (selected = 2px ink border), quantity stepper, full-width red button.
+- **Primary button:** 52px tall, brand red, white text, 8px radius.
 
 ## Do and don't
 - Do keep prices in BRL with `money()` from `lib/format.ts`.

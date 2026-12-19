@@ -1,5 +1,6 @@
 import { ClubButton } from "@/components/ClubButton";
 import { ProductCard } from "@/components/ProductCard";
+import { Shop } from "@/components/Shop";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { money } from "@/lib/format";
 import { products } from "@/lib/catalog";
@@ -12,16 +13,16 @@ export default async function Home({ params }: { params: LangParams }) {
   return (
     <>
       <section className="hero">
-        <h1>{d.heroA} <em>{d.heroB}</em></h1>
+        <h1>{d.heroA}<br /><em>{d.heroB}</em></h1>
         <p>{d.heroSub}</p>
-        <div className="chips">
-          {d.chips.map((c) => <span key={c} className="chip">{c}</span>)}
-        </div>
       </section>
 
-      <section id="loja" className="grid" aria-label={d.products}>
-        {products.map((p) => <ProductCard key={p.slug} p={p} lang={lang} />)}
-      </section>
+      <Shop
+        label={d.products}
+        chips={d.chips}
+        empty={d.empty}
+        items={products.map((p) => ({ garment: p.garment, node: <ProductCard key={p.slug} p={p} lang={lang} /> }))}
+      />
 
       {/* Sections appear only when their service is configured, so nothing on the page is a dead end. */}
       {process.env.STRIPE_CLUB_PRICE_ID && (

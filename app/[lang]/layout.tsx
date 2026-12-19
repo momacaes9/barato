@@ -9,7 +9,7 @@ import { money } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { langOf, type LangParams } from "@/lib/lang";
 import { baseUrl } from "@/lib/site";
-import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/instrument-sans";
 import "./globals.css";
 
 export const dynamicParams = false;
