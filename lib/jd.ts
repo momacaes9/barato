@@ -1,7 +1,7 @@
 // Pure helpers for turning JD product data into Baratô products. Used by scripts/sync-jd.ts and tested.
 import type { Garment, Product } from "./catalog";
 
-export type JdSku = { sku: string; garment: Garment; markup?: number };
+export type JdSku = { sku: string; garment: Garment; marginPct?: number };
 
 export type RawItem = Record<string, unknown>;
 
@@ -10,6 +10,7 @@ export type NormalizedItem = {
   title: string;
   brand: string;
   priceCny: number;
+  weightKg?: number;
   images: string[];
   url: string;
   sizes: string[];
@@ -60,13 +61,44 @@ export function normalizeItem(raw: RawItem): NormalizedItem | null {
   const sizes = Array.isArray(sizeSrc) ? sizeSrc.map(String).filter(Boolean).slice(0, 8) : [];
   if (!/^\d{5,20}$/.test(sku) || !title || priceCny <= 0) return null;
   const brand = String(pick(raw, ["brandName", "brand"]) ?? "").trim();
-  return { sku, title, brand, priceCny, images, url: `https://item.jd.com/${sku}.html`, sizes };
+  const weightKg = toNumber(pick(raw, ["weightKg", "weight"])) || undefined;
+  return { sku, title, brand, priceCny, weightKg, images, url: `https://item.jd.com/${sku}.html`, sizes };
 }
 
-/** CNY cost -> BRL retail in centavos, ending in ,90. Includes shipping and fees in the markup. */
-export function retailPrice(priceCny: number, brlPerCny: number, markup = 2.2): number {
-  const reais = Math.max(29, Math.ceil(priceCny * brlPerCny * markup));
-  return reais * 100 - 10;
+export type Pricing = {
+  brlPerCny: number;
+  shippingCnyPerKg: number; // Fansbuy international shipping estimate, per kg
+  minWeightKg: number; // shipping lines charge a minimum weight
+  serviceFeePct: number; // Fansbuy service fee on the item price
+  importTaxPct: number; // Brazilian import taxes, if you pay them for the customer
+  paymentFeePct: number; // Stripe fee (card ~4%, Pix ~1.2%); use the card rate to be safe
+  marginPct: number; // your profit as a share of the final price
+};
+
+export const DEFAULT_PRICING: Omit<Pricing, "brlPerCny"> = {
+  shippingCnyPerKg: 110,
+  minWeightKg: 0.3,
+  serviceFeePct: 0.05,
+  importTaxPct: 0,
+  paymentFeePct: 0.04,
+  marginPct: 0.25,
+};
+
+export type PriceBreakdown = { itemCny: number; feeCny: number; shippingCny: number; costBrl: number; priceBrl: number; profitBrl: number };
+
+/**
+ * Retail price in centavos ending in ,90:
+ *   cost  = (JD price + Fansbuy fee + shipping by weight) in reais, plus import tax if you pay it
+ *   price = cost / (1 - margin - payment fee)   -> the margin is real profit after Stripe's cut
+ */
+export function priceFor(priceCny: number, weightKg: number | undefined, p: Pricing): PriceBreakdown {
+  const feeCny = priceCny * p.serviceFeePct;
+  const shippingCny = Math.max(weightKg || 0.35, p.minWeightKg) * p.shippingCnyPerKg;
+  const costBrl = (priceCny + feeCny + shippingCny) * p.brlPerCny * (1 + p.importTaxPct);
+  const raw = costBrl / (1 - p.marginPct - p.paymentFeePct);
+  const priceBrl = Math.max(29, Math.ceil(raw)) - 0.1;
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+  return { itemCny: r2(priceCny), feeCny: r2(feeCny), shippingCny: r2(shippingCny), costBrl: r2(costBrl), priceBrl: r2(priceBrl), profitBrl: r2(priceBrl * (1 - p.paymentFeePct) - costBrl) };
 }
 
 export function slugify(text: string, sku: string): string {
@@ -114,7 +146,7 @@ export function cleanCopy(c: Copy): Copy {
   };
 }
 
-export function toProduct(item: NormalizedItem, cfg: JdSku, raw: Copy, brlPerCny: number): Product {
+export function toProduct(item: NormalizedItem, cfg: JdSku, raw: Copy, pricing: Pricing): Product {
   const copy = cleanCopy(raw);
   return {
     slug: slugify(copy.name, item.sku),
@@ -122,7 +154,7 @@ export function toProduct(item: NormalizedItem, cfg: JdSku, raw: Copy, brlPerCny
     description: copy.description,
     nameEn: copy.nameEn,
     descriptionEn: copy.descriptionEn,
-    price: retailPrice(item.priceCny, brlPerCny, cfg.markup),
+    price: Math.round(priceFor(item.priceCny, item.weightKg, { ...pricing, marginPct: cfg.marginPct ?? pricing.marginPct }).priceBrl * 100),
     garment: cfg.garment,
     color: /^#[0-9a-f]{6}$/i.test(copy.color ?? "") ? copy.color! : "#D9D2C7",
     sizes: DEFAULT_SIZES[cfg.garment],

@@ -6,10 +6,12 @@
  * 1. Products you chose: data/jd-skus.json  [{ "sku": "100012345678", "garment": "camiseta", "markup": 2.2 }]
  * 2. Daily discovery (JD_DISCOVER=1): reads JD's homepage deal cards, keeps clothing only, adds up to JD_DAILY_NEW new items.
  * Optional: ANTHROPIC_API_KEY (clean PT + EN copy and a second brand check), BRL_PER_CNY (else fetched live).
+ * Pricing (see lib/jd.ts priceFor): MARGIN_PCT=0.25, FANSBUY_SHIPPING_CNY_PER_KG, FANSBUY_MIN_WEIGHT_KG,
+ * FANSBUY_SERVICE_FEE_PCT, IMPORT_TAX_PCT, PAYMENT_FEE_PCT. Copy the shipping rate from Fansbuy's shipping calculator.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import type { Product } from "../lib/catalog";
-import { garmentOf, isBranded, normalizeItem, skuIdsFromRows, toProduct, type Copy, type JdSku, type RawItem } from "../lib/jd";
+import { DEFAULT_PRICING, garmentOf, isBranded, normalizeItem, priceFor, skuIdsFromRows, toProduct, type Copy, type JdSku, type Pricing, type RawItem } from "../lib/jd";
 
 const ACTOR = "lentic_clockss~jd-scraper";
 const MAX_SYNCED = Number(process.env.JD_MAX_PRODUCTS ?? 120);
@@ -65,7 +67,7 @@ async function writeCopy(title: string, garment: string): Promise<Copy | null> {
 async function main() {
   const chosen = readJson<JdSku[]>("data/jd-skus.json", []);
   const current = readJson<Product[]>("data/products.json", []);
-  const suppliers = readJson<Record<string, { url: string; costCny: number; sku: string }>>("data/suppliers.json", {});
+  const suppliers = readJson<Record<string, { url: string; costCny: number; sku: string; breakdown?: unknown }>>("data/suppliers.json", {});
   const known = new Set(Object.values(suppliers).map((s) => s.sku));
 
   // Which SKUs to read today: the chosen ones, plus fresh clothing deals from JD's homepage.
@@ -77,6 +79,16 @@ async function main() {
   if (!wanted.size) return console.log("nothing to sync");
 
   const brl = await rate();
+  const env = (k: string, d: number) => (process.env[k] ? Number(process.env[k]) : d);
+  const pricing: Pricing = {
+    brlPerCny: brl,
+    shippingCnyPerKg: env("FANSBUY_SHIPPING_CNY_PER_KG", DEFAULT_PRICING.shippingCnyPerKg),
+    minWeightKg: env("FANSBUY_MIN_WEIGHT_KG", DEFAULT_PRICING.minWeightKg),
+    serviceFeePct: env("FANSBUY_SERVICE_FEE_PCT", DEFAULT_PRICING.serviceFeePct),
+    importTaxPct: env("IMPORT_TAX_PCT", DEFAULT_PRICING.importTaxPct),
+    paymentFeePct: env("PAYMENT_FEE_PCT", DEFAULT_PRICING.paymentFeePct),
+    marginPct: env("MARGIN_PCT", DEFAULT_PRICING.marginPct),
+  };
   const rows = await runActor({ products: [...wanted.keys()].slice(0, 150), maxResults: 1 });
 
   const fresh: Product[] = [];
@@ -91,9 +103,9 @@ async function main() {
     if (item.images.length < 2) { console.log(`skip ${item.sku}: fewer than 2 photos`); continue; }
     const copy = await writeCopy(item.title, cfg.garment);
     if (!copy) { console.log(`skip ${item.sku}: branded (model check)`); continue; }
-    const p = toProduct(item, cfg, copy, brl);
+    const p = toProduct(item, cfg, copy, pricing);
     fresh.push(p);
-    suppliers[p.slug] = { url: item.url, costCny: item.priceCny, sku: item.sku };
+    suppliers[p.slug] = { url: item.url, costCny: item.priceCny, sku: item.sku, breakdown: priceFor(item.priceCny, item.weightKg, { ...pricing, marginPct: cfg.marginPct ?? pricing.marginPct }) };
     if (!known.has(item.sku)) added++;
   }
 

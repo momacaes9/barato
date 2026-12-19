@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isBranded, normalizeItem, retailPrice, slugify, toProduct } from "@/lib/jd";
+import { DEFAULT_PRICING, isBranded, normalizeItem, priceFor, slugify, toProduct } from "@/lib/jd";
 
 describe("JD sync helpers", () => {
   it("normalizes different provider shapes and keeps only JD CDN photos", () => {
@@ -24,16 +24,23 @@ describe("JD sync helpers", () => {
     expect(isBranded("纯棉宽松短袖T恤")).toBe(false);
   });
 
-  it("prices in reais ending in ,90 with a floor", () => {
-    expect(retailPrice(30, 0.75, 2.2)).toBe(4990); // 30*0.75*2.2 = 49.5 -> R$ 50 -> 49,90
-    expect(retailPrice(1, 0.75)).toBe(2890); // floor R$ 29
+  it("prices = (JD + Fansbuy fee + shipping) in BRL, then 25% real profit after the payment fee", () => {
+    const p = { ...DEFAULT_PRICING, brlPerCny: 0.8 };
+    // JD ¥89 shirt, 0.3 kg: fee 4.45 + shipping 33 = ¥126.45 -> R$ 101.16; / (1 - 0.25 - 0.04) = 142.48 -> R$ 142,90
+    const b = priceFor(89, 0.3, p);
+    expect(b).toMatchObject({ feeCny: 4.45, shippingCny: 33, costBrl: 101.16, priceBrl: 142.9 });
+    expect(b.profitBrl / b.priceBrl).toBeGreaterThanOrEqual(0.25);
+    expect(priceFor(1, 0.1, { ...p, shippingCnyPerKg: 0 }).priceBrl).toBe(28.9); // floor R$ 29 -> 28,90
+    expect(priceFor(1, 0.1, p).priceBrl).toBe(38.9); // minimum 0.3 kg of shipping still applies
+    expect(priceFor(89, undefined, p).shippingCny).toBeCloseTo(38.5); // unknown weight -> 0.35 kg
   });
 
   it("builds a product with a stable slug", () => {
     expect(slugify("Camiseta Básica Off-White!", "100012345678")).toBe("camiseta-basica-off-white-345678");
     const item = normalizeItem({ skuId: "100012345678", title: "t", price: 30, images: ["//img1.360buyimg.com/a.jpg"] })!;
-    const p = toProduct(item, { sku: item.sku, garment: "camiseta" }, { name: "Camiseta lisa", description: "d", nameEn: "Plain tee", descriptionEn: "d" }, 0.75);
-    expect(p).toMatchObject({ slug: "camiseta-lisa-345678", price: 4990, sizes: ["P", "M", "G", "GG"], images: ["https://img1.360buyimg.com/a.jpg"] });
+    const p = toProduct(item, { sku: item.sku, garment: "camiseta" }, { name: "Camiseta lisa", description: "d", nameEn: "Plain tee", descriptionEn: "d" }, { ...DEFAULT_PRICING, brlPerCny: 0.8 });
+    expect(p.price % 100).toBe(90);
+    expect(p).toMatchObject({ slug: "camiseta-lisa-345678", sizes: ["P", "M", "G", "GG"], images: ["https://img1.360buyimg.com/a.jpg"] });
   });
 });
 
