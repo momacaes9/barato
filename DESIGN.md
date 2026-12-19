@@ -4,14 +4,15 @@ Design rules for anyone (or any agent) changing the UI. Based on the marketplace
 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md): one accent color, soft shapes, product first.
 
 ## Feel
-Clean, warm, honest. Lots of white, a single orange accent, the product does the talking. No loud gradients, no fake urgency timers.
+Clean, warm, honest. Lots of white, the logo's red as the single action color (yellow only as a small highlight), the product does the talking. No loud gradients, no fake urgency timers.
 
 ## Colors
 | Token | Hex | Use |
 |---|---|---|
-| `--brand` | #f2542d | Primary buttons, logo, highlighted words. Used sparingly. |
-| `--brand-active` | #d63f1a | Pressed state, disabled-button text |
-| `--brand-soft` | #fde4dc | Disabled button background |
+| `--brand` | #c1352d | Primary buttons, highlighted words (from the Baratô logo red). Used sparingly. |
+| `--brand-active` | #a12a23 | Pressed state, disabled-button text |
+| `--brand-soft` | #f8ddda | Disabled button background |
+| `--accent` | #f2c230 | Logo yellow: hero underline and small highlights only |
 | `--ink` | #222222 | Headlines and main text (never pure black) |
 | `--body` | #3f3f3f | Long text |
 | `--muted` | #6a6a6a | Labels, secondary info |
@@ -35,3 +36,6 @@ One shadow only: `--shadow` (cards on hover, buy box, badges).
 - Do keep the accent for one action per screen.
 - Don't add brand logos or replica products.
 - Don't load third-party scripts (it breaks the CSP and the privacy policy).
+
+## Logo
+`public/brand/logo.png` (full, transparent) and `logo-96.png` (header, 48px tall). Never recolor or redraw it.

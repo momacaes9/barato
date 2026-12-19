@@ -1,8 +1,9 @@
 /* Tokens: see DESIGN.md */
 :root {
-  --brand: #f2542d;
-  --brand-active: #d63f1a;
-  --brand-soft: #fde4dc;
+  --brand: #c1352d;
+  --brand-active: #a12a23;
+  --brand-soft: #f8ddda;
+  --accent: #f2c230;
   --ink: #222;
   --body: #3f3f3f;
   --muted: #6a6a6a;
@@ -89,3 +90,5 @@ footer nav { display: flex; gap: 16px; }
 .photo-img { object-fit: cover; background: var(--surface); }
 .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
 .thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-sm); background: var(--surface); }
+.logo-img { display: block; height: 48px; width: auto; }
+.hero h1 em { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 6px; text-underline-offset: 6px; }
