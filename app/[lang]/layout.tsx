@@ -6,9 +6,12 @@ import { SavedCount } from "@/components/SaveButton";
 import { FREE_SHIPPING_FROM } from "@/lib/catalog";
 import { money } from "@/lib/format";
 import { t } from "@/lib/i18n";
-import { getLang } from "@/lib/lang";
+import { langOf, type LangParams } from "@/lib/lang";
 import { baseUrl } from "@/lib/site";
 import "./globals.css";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => [{ lang: "pt" }, { lang: "en" }];
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl()),
@@ -21,8 +24,8 @@ export const metadata: Metadata = {
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const lang = await getLang();
+export default async function RootLayout({ children, params }: { children: React.ReactNode; params: LangParams }) {
+  const lang = await langOf(params);
   const d = t(lang);
   return (
     <html lang={lang === "en" ? "en" : "pt-BR"}>

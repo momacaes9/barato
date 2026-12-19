@@ -1,10 +1,10 @@
 import { ProductCard } from "@/components/ProductCard";
 import { products } from "@/lib/catalog";
 import { t } from "@/lib/i18n";
-import { getLang } from "@/lib/lang";
+import { langOf, type LangParams } from "@/lib/lang";
 
-export default async function Home() {
-  const lang = await getLang();
+export default async function Home({ params }: { params: LangParams }) {
+  const lang = await langOf(params);
   const d = t(lang);
   return (
     <>

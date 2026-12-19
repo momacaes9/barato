@@ -1,17 +1,23 @@
 import { notFound } from "next/navigation";
 import { ProductImage } from "@/components/ProductImage";
 import { SaveButton } from "@/components/SaveButton";
-import { getProduct } from "@/lib/catalog";
+import { getProduct, products } from "@/lib/catalog";
 import { money } from "@/lib/format";
 import { productDescription, productName, t } from "@/lib/i18n";
-import { getLang } from "@/lib/lang";
+import { isLang } from "@/lib/i18n";
 import { baseUrl } from "@/lib/site";
 import { BuyBox } from "./BuyBox";
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const p = getProduct((await params).slug);
+type Params = Promise<{ lang: string; slug: string }>;
+
+export const dynamicParams = false;
+export const generateStaticParams = () => products.map((p) => ({ slug: p.slug }));
+
+export async function generateMetadata({ params }: { params: Params }) {
+  const { slug, lang: l } = await params;
+  const p = getProduct(slug);
   if (!p) return { title: "Baratô" };
-  const lang = await getLang();
+  const lang = isLang(l) ? l : "pt";
   return {
     title: productName(p, lang),
     description: `${productDescription(p, lang)} ${money(p.price)} no Pix ou cartão.`.trim(),
@@ -20,10 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
-  const p = getProduct((await params).slug);
+export default async function ProductPage({ params }: { params: Params }) {
+  const { slug, lang: l } = await params;
+  const p = getProduct(slug);
   if (!p) notFound();
-  const lang = await getLang();
+  const lang = isLang(l) ? l : "pt";
   const d = t(lang);
   const name = productName(p, lang);
   const extra = (p.images ?? []).slice(1, 5);

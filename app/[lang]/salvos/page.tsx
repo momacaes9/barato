@@ -1,13 +1,13 @@
 import { products } from "@/lib/catalog";
 import { t } from "@/lib/i18n";
-import { getLang } from "@/lib/lang";
+import { langOf, type LangParams } from "@/lib/lang";
 import { SavedList } from "./SavedList";
 import { ProductCard } from "@/components/ProductCard";
 
 export const metadata = { title: "Salvos | Baratô" };
 
-export default async function Saved() {
-  const lang = await getLang();
+export default async function Saved({ params }: { params: LangParams }) {
+  const lang = await langOf(params);
   const d = t(lang);
   // Cards render on the server; the client list only decides which ones to show.
   const cards = Object.fromEntries(products.map((p) => [p.slug, <ProductCard key={p.slug} p={p} lang={lang} />]));

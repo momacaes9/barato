@@ -1,8 +1,8 @@
-import "server-only";
-import { cookies } from "next/headers";
 import { isLang, type Lang } from "./i18n";
 
-export async function getLang(): Promise<Lang> {
-  const v = (await cookies()).get("lang")?.value;
-  return isLang(v) ? v : "pt";
+export type LangParams = Promise<{ lang: string }>;
+
+export async function langOf(params: LangParams): Promise<Lang> {
+  const { lang } = await params;
+  return isLang(lang) ? lang : "pt";
 }
