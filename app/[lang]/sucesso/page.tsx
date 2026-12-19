@@ -19,7 +19,7 @@ export default async function Success({ searchParams }: { searchParams: Promise<
 
   return (
     <section className="legal">
-      <h1>{paid ? `Pedido confirmado${first ? `, ${first}` : ""}! 🎉` : "Quase lá"}</h1>
+      <h1>{paid ? `Pedido confirmado${first ? `, ${first}` : ""}` : "Quase lá"}</h1>
       <p>
         {paid
           ? "Recebemos seu pagamento. Você vai receber o recibo por e-mail e o código de rastreio assim que o pedido for despachado."

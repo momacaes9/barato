@@ -11,6 +11,7 @@
     "sync:jd": "tsx scripts/sync-jd.ts"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "next": "^15.5.31",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

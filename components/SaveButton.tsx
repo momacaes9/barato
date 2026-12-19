@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Icon } from "./Icon";
 
 const KEY = "barato:saved";
 
@@ -54,9 +55,7 @@ export function SaveButton({ slug, labels }: { slug: string; labels: { save: str
         toggle(slug);
       }}
     >
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-        <path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3.1 1.7-2 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" />
-      </svg>
+      <Icon name="heart" />
     </button>
   );
 }

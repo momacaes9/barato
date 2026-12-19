@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Icon } from "@/components/Icon";
 import { MAX_QTY } from "@/lib/catalog";
 
 type Labels = { size: string; qty: string; less: string; more: string; buy: string; pickSize: string; opening: string; payError: string; perks: string[] };
@@ -47,7 +48,7 @@ export function BuyBox({ slug, sizes, labels: l }: { slug: string; sizes: string
       </button>
       {error && <div className="err" role="alert">{error}</div>}
       <ul className="perks">
-        {l.perks.map((x) => <li key={x}>{x}</li>)}
+        {l.perks.map((x, i) => <li key={x}><Icon name={(["zap", "package", "undo"] as const)[i] ?? "package"} />{x}</li>)}
       </ul>
     </>
   );

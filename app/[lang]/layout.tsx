@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LangToggle } from "@/components/LangToggle";
+import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { SavedCount } from "@/components/SaveButton";
 import { FREE_SHIPPING_FROM } from "@/lib/catalog";
@@ -8,6 +9,7 @@ import { money } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { langOf, type LangParams } from "@/lib/lang";
 import { baseUrl } from "@/lib/site";
+import "@fontsource-variable/bricolage-grotesque";
 import "./globals.css";
 
 export const dynamicParams = false;
@@ -40,7 +42,7 @@ export default async function RootLayout({ children, params }: { children: React
               <Link href="/termos#trocas">{d.returns}</Link>
             </nav>
             <div className="actions">
-              <Link href="/salvos" className="saved-link">♡ {d.saved} <SavedCount /></Link>
+              <Link href="/salvos" className="saved-link"><Icon name="heart" size={16} /> {d.saved} <SavedCount /></Link>
               <LangToggle lang={lang} />
             </div>
           </div>
