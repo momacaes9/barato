@@ -21,7 +21,29 @@ export async function POST(req: Request) {
   if (PAID_EVENTS.has(event.type)) {
     const session = event.data.object as Stripe.Checkout.Session;
     if (session.payment_status === "paid") {
-      await dispatch(orderFromSession(session), event.id); // throws -> 500 -> Stripe retries
+      const order = orderFromSession(session);
+      if (session.mode === "subscription") order.product = "Clube Baratô (1º mês)";
+      await dispatch(order, event.id); // throws -> 500 -> Stripe retries
+    }
+  }
+
+  // Club renewals: every paid monthly invoice after the first becomes a new box to ship.
+  if (event.type === "invoice.paid") {
+    const inv = event.data.object as Stripe.Invoice;
+    if (inv.billing_reason === "subscription_cycle") {
+      await dispatch(
+        {
+          id: inv.id ?? event.id,
+          product: "Clube Baratô (renovação)",
+          size: "",
+          qty: 1,
+          total: inv.amount_paid,
+          supplierUrl: "",
+          customer: { name: inv.customer_name, email: inv.customer_email, phone: inv.customer_phone },
+          address: inv.customer_shipping?.address ?? inv.customer_address,
+        },
+        event.id,
+      );
     }
   }
   return NextResponse.json({ received: true });
