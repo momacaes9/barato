@@ -1,0 +1,33 @@
+# Pulls real products from JD every day (SKUs listed in data/jd-skus.json) and commits the catalog.
+# Needs repo secrets: APIFY_TOKEN (required), ANTHROPIC_API_KEY (optional, writes PT + EN copy).
+name: Sync JD products
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * *"
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Sync
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$APIFY_TOKEN" ]; then echo "APIFY_TOKEN secret not set, skipping"; exit 0; fi
+          npm run sync:jd
+      - run: npm test
+      - name: Commit catalog
+        run: |
+          git diff --quiet data/ && exit 0
+          git config user.name "momacaes9"
+          git config user.email "momacaes@unc.edu"
+          git add data/products.json data/suppliers.json
+          git commit -m "Sync JD products ($(jq length data/products.json) items)"
+          git push
