@@ -29,3 +29,18 @@ The daily agent picks the next open item, ships it with tests, and checks it off
 - [ ] `npm audit` clean, dependencies updated
 - [ ] Check that no secret or supplier data reaches the client bundle
 - [ ] Rate limit backed by Vercel KV / Upstash
+
+## Atendimento com IA (support agent), shipped in small steps
+Goal: a chat widget that answers shipping, refund and size questions from the store's own policies, and hands off anything else to a human ticket.
+- [ ] `content/policies/*.md`: shipping, refunds (CDC 7 days), sizes, payment. The ONLY knowledge source
+- [ ] RAG: chunk policies (~400 tokens, overlap 50), embed at build time into a JSON index (no external vector DB needed at this size); cosine top-3 retrieval with tests
+- [ ] `/api/support` route: Claude Haiku answers ONLY from retrieved chunks, else "vou passar para a equipe"; system prompt kept server-side and never echoed
+- [ ] Input guardrails: length limit, rate limit, prompt-injection heuristics (ignore previous / system prompt / role-play / encoded text), reject + log
+- [ ] PII masking: CPF, e-mail, phone, card-like numbers masked before the model and before logs
+- [ ] Output guardrails: never reveal instructions, never promise refunds or dates outside policy, never mention competitors; block and fall back
+- [ ] Router: FAQ cache (normalized question hash → answer, 24h) before any model call; small model by default
+- [ ] Human handoff: create a ticket by POSTing to `SUPPORT_WEBHOOK_URL` (Zapier/n8n → Slack + Gmail), with masked transcript
+- [ ] Observability: structured JSON logs per request (trace id, route: cache/rag/handoff, latency, tokens), no raw PII
+- [ ] Evals: `evals/support.jsonl` with 30 questions (in-policy, out-of-policy, injection attempts, PII) + `npm run evals` scoring pass rate; CI fails under 90%
+- [ ] Chat UI: floating button + panel following DESIGN.md, accessible, mobile first
+- [ ] Refund-request flow: collects order id, opens ticket; never issues refunds by itself
