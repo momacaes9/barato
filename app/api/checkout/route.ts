@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { buildSessionParams, CheckoutError, CheckoutInput } from "@/lib/checkout";
+import { clientIp } from "@/lib/ip";
 import { allow } from "@/lib/ratelimit";
 import { baseUrl, stripe } from "@/lib/stripe";
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  const ip = clientIp(req.headers);
   if (!allow(`checkout:${ip}`)) {
     return NextResponse.json({ error: "Muitas tentativas. Espere um minuto." }, { status: 429 });
   }
