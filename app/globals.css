@@ -74,3 +74,18 @@ footer nav { display: flex; gap: 16px; }
   .top nav { display: none; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
 }
+
+/* header actions, language, saved */
+.top .actions { display: flex; align-items: center; gap: 14px; }
+.saved-link { font-size: 14px; color: var(--body); display: inline-flex; align-items: center; gap: 4px; }
+.count { background: var(--brand); color: #fff; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 6px; }
+.lang { display: inline-flex; border: 1px solid var(--hairline); border-radius: 999px; overflow: hidden; }
+.lang button { border: 0; background: #fff; font: 600 12px/1 inherit; padding: 6px 10px; cursor: pointer; color: var(--muted); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.heart { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 999px; border: 0; background: rgba(255,255,255,.92); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow); }
+.heart path { fill: none; stroke: var(--ink); stroke-width: 2; }
+.heart[aria-pressed="true"] path { fill: var(--brand); stroke: var(--brand); }
+.detail .photo { position: relative; }
+.photo-img { object-fit: cover; background: var(--surface); }
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-sm); background: var(--surface); }
