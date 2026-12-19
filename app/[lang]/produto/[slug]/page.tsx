@@ -80,7 +80,9 @@ export default async function ProductPage({ params }: { params: Params }) {
         <BuyBox
           slug={p.slug}
           sizes={p.sizes}
-          labels={{ size: d.size, qty: d.qty, less: d.less, more: d.more, buy: d.buy, pickSize: d.pickSize, opening: d.opening, payError: d.payError, perks: d.perks }}
+          colors={p.colors}
+          colorNames={lang === "en" && p.colorsEn?.length === p.colors?.length ? p.colorsEn : p.colors}
+          labels={{ size: d.size, colorLabel: d.colorLabel, pickColor: d.pickColor, qty: d.qty, less: d.less, more: d.more, buy: d.buy, pickSize: d.pickSize, opening: d.opening, payError: d.payError, perks: d.perks }}
         />
       </div>
     </div>

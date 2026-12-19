@@ -7,20 +7,21 @@ import { orderFromSession } from "@/lib/fulfillment";
 
 const base = "https://barato.example";
 const tee = products[0];
+const pick = { size: tee.sizes[0], ...(tee.colors?.length ? { color: tee.colors[0] } : {}) };
 
 describe("checkout", () => {
   it("uses the server price and BRL", () => {
-    const p = buildSessionParams({ slug: tee.slug, size: "M", qty: 2 }, base);
+    const p = buildSessionParams({ slug: tee.slug, ...pick, qty: 2 }, base);
     expect(p.line_items![0].price_data!.unit_amount).toBe(tee.price);
     expect(p.currency).toBe("brl");
     expect(p.shipping_address_collection!.allowed_countries).toEqual(["BR"]);
   });
 
   it("charges shipping below the threshold and is free above it", () => {
-    const one = buildSessionParams({ slug: tee.slug, size: "M", qty: 1 }, base);
+    const one = buildSessionParams({ slug: tee.slug, ...pick, qty: 1 }, base);
     expect(one.shipping_options![0].shipping_rate_data!.fixed_amount!.amount).toBe(SHIPPING_FLAT);
     const qty = Math.ceil(FREE_SHIPPING_FROM / tee.price);
-    const many = buildSessionParams({ slug: tee.slug, size: "M", qty }, base);
+    const many = buildSessionParams({ slug: tee.slug, ...pick, qty }, base);
     expect(many.shipping_options![0].shipping_rate_data!.fixed_amount!.amount).toBe(0);
   });
 

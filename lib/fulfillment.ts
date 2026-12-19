@@ -7,6 +7,7 @@ export type Order = {
   id: string;
   product: string;
   size: string;
+  color?: string;
   qty: number;
   total: number;
   supplierUrl: string;
@@ -21,6 +22,7 @@ export function orderFromSession(s: Stripe.Checkout.Session): Order {
     id: s.id,
     product: getProduct(slug)?.name ?? slug,
     size: s.metadata?.size ?? "",
+    color: s.metadata?.color,
     qty: Number(s.metadata?.qty ?? 1),
     total: s.amount_total ?? 0,
     supplierUrl: suppliers[slug]?.url ?? "",
