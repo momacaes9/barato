@@ -1,0 +1,23 @@
+# Load test against the live site. Fails if p95 > 1s, which sends you GitHub's failure e-mail (the alert).
+# Set the repo variable SITE_URL (Settings > Secrets and variables > Actions > Variables).
+name: Load test (k6)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 */6 * * *"
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip if SITE_URL is not set
+        id: url
+        run: echo "url=${{ vars.SITE_URL }}" >> "$GITHUB_OUTPUT"
+      - uses: grafana/setup-k6-action@v1
+        if: steps.url.outputs.url != ''
+      - uses: grafana/run-k6-action@v1
+        if: steps.url.outputs.url != ''
+        env:
+          BASE_URL: ${{ vars.SITE_URL }}
+        with:
+          path: load/k6.js
