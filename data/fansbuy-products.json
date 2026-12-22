@@ -19,7 +19,7 @@
     "colors": [
       "Branco",
       "Grafite",
-      "Cinza claro",
+      "Cinza",
       "Cinza mescla",
       "Preto",
       "Vermelho",
@@ -27,22 +27,20 @@
       "Rosa",
       "Damasco",
       "Amarelo",
-      "Cinza",
       "Verde"
     ],
     "colorsEn": [
       "White",
-      "Dark gray",
-      "White gray",
-      "Heather gray",
+      "Dark Gray",
+      "White and Gray",
+      "Heather Gray",
       "Black",
       "Red",
       "Burgundy",
       "Pink",
-      "Apricot color",
-      "Ginger yellow",
-      "Milk tea gray",
-      "Forest green"
+      "Apricot",
+      "Ginger Yellow",
+      "Forest Green"
     ],
     "images": [
       "https://cbu01.alicdn.com/img/ibank/O1CN010B0zDl1s54As6nWib_!!2218875535714-0-cib.jpg",
@@ -73,13 +71,13 @@
     "colors": [
       "Off-white",
       "Preto",
-      "Cinza claro",
+      "Cinza",
       "Cinza mescla",
       "Grafite",
       "Damasco",
       "Vinho",
       "Azul-marinho",
-      "Marrom",
+      "Café",
       "Azul",
       "Verde",
       "Roxo"
@@ -87,13 +85,13 @@
     "colorsEn": [
       "Ivory white",
       "Samurai black",
-      "White gray",
+      "White-gray",
       "Heather gray",
       "Dark gray",
-      "Apricot color",
+      "Apricot",
       "Burgundy",
       "Navy blue",
-      "Brown",
+      "Coffee brown",
       "Klein blue",
       "Forest green",
       "Taro purple"
@@ -181,7 +179,7 @@
       "Preto"
     ],
     "colorsEn": [
-      "Khaki color",
+      "Khaki",
       "Green",
       "Black"
     ],
@@ -214,12 +212,12 @@
     "colors": [
       "Preto",
       "Cinza",
-      "Verde-oliva"
+      "Verde"
     ],
     "colorsEn": [
       "Black",
       "Gray",
-      "Army green"
+      "Military Green"
     ],
     "images": [
       "https://cbu01.alicdn.com/img/ibank/O1CN01hXAYby1cDjsCTuY5B_!!2221248353567-0-cib.jpg",
@@ -257,7 +255,7 @@
       "Green",
       "Black",
       "White",
-      "Grey",
+      "Gray",
       "Khaki"
     ],
     "images": [
@@ -353,7 +351,6 @@
     "color": "#D9D2C7",
     "sizes": [
       "XL",
-      "2XL",
       "3XL"
     ],
     "colors": [
