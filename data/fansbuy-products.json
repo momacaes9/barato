@@ -19,7 +19,7 @@
     "colors": [
       "Branco",
       "Grafite",
-      "Cinza",
+      "Cinza claro",
       "Cinza mescla",
       "Preto",
       "Vermelho",
@@ -27,20 +27,22 @@
       "Rosa",
       "Damasco",
       "Amarelo",
+      "Cinza",
       "Verde"
     ],
     "colorsEn": [
       "White",
-      "Dark Gray",
-      "White and Gray",
-      "Heather Gray",
+      "Dark gray",
+      "White gray",
+      "Heather gray",
       "Black",
       "Red",
       "Burgundy",
       "Pink",
-      "Apricot",
-      "Ginger Yellow",
-      "Forest Green"
+      "Apricot color",
+      "Ginger yellow",
+      "Milk tea gray",
+      "Forest green"
     ],
     "images": [
       "https://cbu01.alicdn.com/img/ibank/O1CN010B0zDl1s54As6nWib_!!2218875535714-0-cib.jpg",
@@ -71,13 +73,13 @@
     "colors": [
       "Off-white",
       "Preto",
-      "Cinza",
+      "Cinza claro",
       "Cinza mescla",
       "Grafite",
       "Damasco",
       "Vinho",
       "Azul-marinho",
-      "Café",
+      "Marrom",
       "Azul",
       "Verde",
       "Roxo"
@@ -85,13 +87,13 @@
     "colorsEn": [
       "Ivory white",
       "Samurai black",
-      "White-gray",
+      "White gray",
       "Heather gray",
       "Dark gray",
-      "Apricot",
+      "Apricot color",
       "Burgundy",
       "Navy blue",
-      "Coffee brown",
+      "Brown",
       "Klein blue",
       "Forest green",
       "Taro purple"
@@ -126,26 +128,26 @@
       "Preto",
       "Areia",
       "Marrom",
-      "Café",
       "Vinho",
       "Damasco",
       "Grafite",
       "Azul",
       "Off-white",
-      "Cinza claro"
+      "Cinza claro",
+      "Verde"
     ],
     "colorsEn": [
       "White",
       "Black",
-      "Sand",
+      "Sand color",
       "Brown",
-      "Coffee",
       "Burgundy",
       "Apricot",
-      "Dark Gray",
-      "Dark Blue",
+      "Dark gray",
+      "Dark blue",
       "Ivory",
-      "White Gray"
+      "White gray",
+      "Aqua green"
     ],
     "images": [
       "https://cbu01.alicdn.com/img/ibank/O1CN01iSLNvG1s549SBBMos_!!2218875535714-0-cib.jpg",
@@ -179,7 +181,7 @@
       "Preto"
     ],
     "colorsEn": [
-      "Khaki",
+      "Khaki color",
       "Green",
       "Black"
     ],
@@ -212,12 +214,12 @@
     "colors": [
       "Preto",
       "Cinza",
-      "Verde"
+      "Verde-oliva"
     ],
     "colorsEn": [
       "Black",
       "Gray",
-      "Military Green"
+      "Army green"
     ],
     "images": [
       "https://cbu01.alicdn.com/img/ibank/O1CN01hXAYby1cDjsCTuY5B_!!2221248353567-0-cib.jpg",
@@ -255,7 +257,7 @@
       "Green",
       "Black",
       "White",
-      "Gray",
+      "Grey",
       "Khaki"
     ],
     "images": [
@@ -351,6 +353,7 @@
     "color": "#D9D2C7",
     "sizes": [
       "XL",
+      "2XL",
       "3XL"
     ],
     "colors": [
