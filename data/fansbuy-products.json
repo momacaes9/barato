@@ -19,7 +19,7 @@
     "colors": [
       "Branco",
       "Grafite",
-      "Cinza claro",
+      "Cinza",
       "Cinza mescla",
       "Preto",
       "Vermelho",
@@ -27,21 +27,19 @@
       "Rosa",
       "Damasco",
       "Amarelo",
-      "Cinza",
       "Verde"
     ],
     "colorsEn": [
       "White",
       "Dark gray",
-      "White gray",
+      "White-gray",
       "Heather gray",
       "Black",
       "Red",
       "Burgundy",
       "Pink",
-      "Apricot color",
+      "Apricot",
       "Ginger yellow",
-      "Milk tea gray",
       "Forest green"
     ],
     "images": [
@@ -73,13 +71,13 @@
     "colors": [
       "Off-white",
       "Preto",
-      "Cinza claro",
+      "Cinza",
       "Cinza mescla",
       "Grafite",
       "Damasco",
       "Vinho",
       "Azul-marinho",
-      "Marrom",
+      "Café",
       "Azul",
       "Verde",
       "Roxo"
@@ -87,13 +85,13 @@
     "colorsEn": [
       "Ivory white",
       "Samurai black",
-      "White gray",
+      "White-gray",
       "Heather gray",
       "Dark gray",
-      "Apricot color",
+      "Apricot",
       "Burgundy",
       "Navy blue",
-      "Brown",
+      "Coffee brown",
       "Klein blue",
       "Forest green",
       "Taro purple"
@@ -128,26 +126,26 @@
       "Preto",
       "Areia",
       "Marrom",
+      "Café",
       "Vinho",
       "Damasco",
       "Grafite",
       "Azul",
       "Off-white",
-      "Cinza claro",
-      "Verde"
+      "Cinza"
     ],
     "colorsEn": [
       "White",
       "Black",
-      "Sand color",
+      "Sand",
       "Brown",
+      "Coffee brown",
       "Burgundy",
       "Apricot",
       "Dark gray",
       "Dark blue",
-      "Ivory",
-      "White gray",
-      "Aqua green"
+      "Ivory white",
+      "White-gray"
     ],
     "images": [
       "https://cbu01.alicdn.com/img/ibank/O1CN01iSLNvG1s549SBBMos_!!2218875535714-0-cib.jpg",
@@ -181,7 +179,7 @@
       "Preto"
     ],
     "colorsEn": [
-      "Khaki color",
+      "Khaki",
       "Green",
       "Black"
     ],
@@ -257,7 +255,7 @@
       "Green",
       "Black",
       "White",
-      "Grey",
+      "Gray",
       "Khaki"
     ],
     "images": [
@@ -353,7 +351,6 @@
     "color": "#D9D2C7",
     "sizes": [
       "XL",
-      "2XL",
       "3XL"
     ],
     "colors": [
